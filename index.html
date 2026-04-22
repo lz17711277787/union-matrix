@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>工会矩阵</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #FF6B35;
+            --primary-dark: #E85A2B;
+            --secondary: #004E89;
+            --accent: #F7B801;
+            --bg-gradient-start: #1a1a2e;
+            --bg-gradient-end: #16213e;
+            --card-bg: rgba(255, 255, 255, 0.08);
+            --card-border: rgba(255, 255, 255, 0.15);
+            --text-primary: #ffffff;
+            --text-secondary: rgba(255, 255, 255, 0.7);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(135deg, var(--bg-gradient-start) 0%, var(--bg-gradient-end) 100%);
+            background-attachment: fixed;
+            color: var(--text-primary);
+            overflow-x: hidden;
+        }
+
+        /* 动态背景 */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .bg-animation::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 30% 30%, rgba(255, 107, 53, 0.15) 0%, transparent 50%),
+                        radial-gradient(circle at 70% 70%, rgba(0, 78, 137, 0.15) 0%, transparent 50%);
+            animation: bgFloat 20s ease-in-out infinite;
+        }
+
+        @keyframes bgFloat {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            33% { transform: translate(2%, 2%) rotate(1deg); }
+            66% { transform: translate(-1%, 3%) rotate(-1deg); }
+        }
+
+        /* 主容器 */
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 480px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* 标题区域 */
+        .header {
+            text-align: center;
+            margin-bottom: 50px;
+            animation: fadeInDown 0.8s ease-out;
+        }
+
+        .header-title {
+            font-size: 2.8rem;
+            font-weight: 900;
+            letter-spacing: 0.15em;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 50%, var(--primary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 60px rgba(255, 107, 53, 0.3);
+            position: relative;
+        }
+
+        .header-title::after {
+            content: '工会矩阵';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 50%, var(--primary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            filter: blur(20px);
+            opacity: 0.5;
+            z-index: -1;
+        }
+
+        .header-subtitle {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-top: 12px;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+        }
+
+        /* 图标网格 */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin-bottom: 40px;
+        }
+
+        .grid-item {
+            aspect-ratio: 1;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            color: var(--text-primary);
+            transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+            animation: fadeInUp 0.6s ease-out backwards;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .grid-item:active {
+            transform: scale(0.94);
+            transition-duration: 0.1s;
+        }
+
+        .grid-item:nth-child(1) { animation-delay: 0.1s; }
+        .grid-item:nth-child(2) { animation-delay: 0.2s; }
+        .grid-item:nth-child(3) { animation-delay: 0.3s; }
+        .grid-item:nth-child(4) { animation-delay: 0.4s; }
+        .grid-item:nth-child(5) { animation-delay: 0.5s; }
+        .grid-item:nth-child(6) { animation-delay: 0.6s; }
+        .grid-item:nth-child(7) { animation-delay: 0.7s; }
+        .grid-item:nth-child(8) { animation-delay: 0.8s; }
+        .grid-item:nth-child(9) { animation-delay: 0.9s; }
+        .grid-item:nth-child(10) { animation-delay: 1.0s; }
+
+        .grid-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(255, 107, 53, 0.2) 0%, transparent 50%, rgba(0, 78, 137, 0.2) 100%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .grid-item:hover {
+            transform: translateY(-8px) scale(1.02);
+            border-color: rgba(255, 107, 53, 0.5);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3), 0 0 60px rgba(255, 107, 53, 0.2);
+        }
+
+        .grid-item:hover::before {
+            opacity: 1;
+        }
+
+        .icon-wrapper {
+            width: 64px;
+            height: 64px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 12px;
+            position: relative;
+            transition: transform 0.35s ease;
+            box-shadow: 0 6px 20px rgba(255, 107, 53, 0.3);
+            overflow: hidden;
+        }
+
+        .grid-item:hover .icon-wrapper {
+            transform: scale(1.08);
+        }
+
+        .icon-wrapper svg {
+            width: 36px;
+            height: 36px;
+            fill: white;
+        }
+
+        .icon-img {
+            width: 44px;
+            height: 44px;
+            object-fit: contain;
+            border-radius: 10px;
+        }
+
+        .item-label {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            transition: color 0.3s ease;
+            letter-spacing: 0.05em;
+        }
+
+        .grid-item:hover .item-label {
+            color: var(--text-primary);
+        }
+
+        /* 底部信息 */
+        .footer {
+            margin-top: auto;
+            text-align: center;
+            padding: 30px 0 20px;
+            color: var(--text-secondary);
+            font-size: 0.75rem;
+            opacity: 0.5;
+            letter-spacing: 0.1em;
+        }
+
+        /* 动画 */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* 响应式 */
+        @media (max-width: 360px) {
+            .header-title {
+                font-size: 2.2rem;
+            }
+            .grid {
+                gap: 12px;
+            }
+            .icon-wrapper {
+                width: 56px;
+                height: 56px;
+            }
+            .icon-img {
+                width: 38px;
+                height: 38px;
+            }
+            .item-label {
+                font-size: 0.82rem;
+            }
+        }
+
+        @media (min-width: 420px) {
+            .grid {
+                gap: 20px;
+            }
+            .icon-wrapper {
+                width: 72px;
+                height: 72px;
+            }
+            .icon-img {
+                width: 48px;
+                height: 48px;
+            }
+        }
+
+        /* 点击波纹效果 */
+        .ripple {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.4);
+            transform: scale(0);
+            animation: rippleEffect 0.6s ease-out;
+            pointer-events: none;
+        }
+
+        @keyframes rippleEffect {
+            to {
+                transform: scale(4);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-animation"></div>
+    
+    <div class="container">
+        <header class="header">
+            <h1 class="header-title">工会矩阵</h1>
+            <p class="header-subtitle">Union Matrix</p>
+        </header>
+
+        <nav class="grid">
+            <!-- 图标1: 市中区 -->
+            <a href="https://mp.weixin.qq.com/s/kxTUOwGVk0xLGIDdrtQWCA" class="grid-item" data-ripple>
+                <div class="icon-wrapper">
+                    <img src="微信图片_2026-04-22_235932_326.jpg" class="icon-img" alt="市中区">
+                </div>
+                <span class="item-label">市中区</span>
+            </a>
+
+            <!-- 图标2: 五通桥 -->
+            <a href="https://mp.weixin.qq.com/s/x9Skgycd4hgsEuBVTGHtCA" class="grid-item" data-ripple>
+                <div class="icon-wrapper">
+                    <img src="微信图片_2026-04-22_235932_326.jpg" class="icon-img" alt="五通桥">
+                </div>
+                <span class="item-label">五通桥</span>
+            </a>
+
+            <!-- 图标3: 犍为 -->
+            <a href="https://mp.weixin.qq.com/s/q3ASrsYjmc-fDdb91wmRug" class="grid-item" data-ripple>
+                <div class="icon-wrapper">
+                    <img src="微信图片_2026-04-22_235932_326.jpg" class="icon-img" alt="犍为">
+                </div>
+                <span class="item-label">犍为</span>
+            </a>
+
+            <!-- 图标4: 峨眉 -->
+            <a href="https://mp.weixin.qq.com/s/kxTUOwGVk0xLGIDdrtQWCA" class="grid-item" data-ripple>
+                <div class="icon-wrapper">
+                    <img src="微信图片_2026-04-22_235932_326.jpg" class="icon-img" alt="峨眉">
+                </div>
+                <span class="item-label">峨眉</span>
+            </a>
+
+            <!-- 图标5: 马边 -->
+            <a href="https://mp.weixin.qq.com/s/TWkMab4QQX66OZEbsIiDrA" class="grid-item" data-ripple>
+                <div class="icon-wrapper">
+                    <img src="微信图片_2026-04-22_235932_326.jpg" class="icon-img" alt="马边">
+                </div>
+                <span class="item-label">马边</span>
+            </a>
+
+            <!-- 图标6: 沐川 -->
+            <a href="https://mp.weixin.qq.com/s/gAVZD119H8tYfngalWC7yg" class="grid-item" data-ripple>
+                <div class="icon-wrapper">
+                    <img src="微信图片_2026-04-22_235932_326.jpg" class="icon-img" alt="沐川">
+                </div>
+                <span class="item-label">沐川</span>
+            </a>
+
+            <!-- 图标7: 峨边 -->
+            <a href="https://mp.weixin.qq.com/s/JkLqpfHs1glvAANuhY7N4g" class="grid-item" data-ripple>
+                <div class="icon-wrapper">
+                    <img src="微信图片_2026-04-22_235932_326.jpg" class="icon-img" alt="峨边">
+                </div>
+                <span class="item-label">峨边</span>
+            </a>
+
+            <!-- 图标8: 夹江 -->
+            <a href="https://mp.weixin.qq.com/s/kvUYLplj0ZTJuKBnoY46Og" class="grid-item" data-ripple>
+                <div class="icon-wrapper">
+                    <img src="微信图片_2026-04-22_235932_326.jpg" class="icon-img" alt="夹江">
+                </div>
+                <span class="item-label">夹江</span>
+            </a>
+
+            <!-- 图标9: 金口河 -->
+            <a href="https://mp.weixin.qq.com/s/mu661QCtkDLV74eq8mkDNA" class="grid-item" data-ripple>
+                <div class="icon-wrapper">
+                    <img src="微信图片_2026-04-22_235932_326.jpg" class="icon-img" alt="金口河">
+                </div>
+                <span class="item-label">金口河</span>
+            </a>
+
+            <!-- 图标10: 沙湾 -->
+            <a href="https://mp.weixin.qq.com/s/ZnnzR0YDIuYwZP8dCZyuNg" class="grid-item" data-ripple>
+                <div class="icon-wrapper">
+                    <img src="微信图片_2026-04-22_235932_326.jpg" class="icon-img" alt="沙湾">
+                </div>
+                <span class="item-label">沙湾</span>
+            </a>
+        </nav>
+
+        <footer class="footer">
+            <p>© 2025 工会矩阵 · 服务职工</p>
+        </footer>
+    </div>
+
+    <script>
+        // 点击波纹效果
+        document.querySelectorAll('[data-ripple]').forEach(item => {
+            item.addEventListener('click', function(e) {
+                const ripple = document.createElement('span');
+                ripple.className = 'ripple';
+                
+                const rect = this.getBoundingClientRect();
+                const size = Math.max(rect.width, rect.height);
+                const x = e.clientX - rect.left - size / 2;
+                const y = e.clientY - rect.top - size / 2;
+                
+                ripple.style.width = ripple.style.height = size + 'px';
+                ripple.style.left = x + 'px';
+                ripple.style.top = y + 'px';
+                
+                this.appendChild(ripple);
+                
+                setTimeout(() => ripple.remove(), 600);
+            });
+        });
+
+        // 长按提示（移动端）
+        let pressTimer;
+        document.querySelectorAll('.grid-item').forEach(item => {
+            item.addEventListener('touchstart', function() {
+                pressTimer = setTimeout(() => {
+                    this.style.transform = 'scale(0.95)';
+                }, 100);
+            });
+            item.addEventListener('touchend', function() {
+                clearTimeout(pressTimer);
+                this.style.transform = '';
+            });
+        });
+    </script>
+</body>
+</html>
